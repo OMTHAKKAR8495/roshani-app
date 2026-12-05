@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Roshani Technologies",
+    "slug": "roshani-mobile-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#003B3B"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.roshani.technologies.app"
+    },
+    "android": {
+      "package": "com.roshani.technologies.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#003B3B"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

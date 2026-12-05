@@ -6,6 +6,9 @@ import ServicesScreen from './src/screens/ServicesScreen';
 import EnquiryScreen from './src/screens/EnquiryScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import DashboardScreen from './src/screens/DashboardScreen';
+import QuizScreen from './src/screens/QuizScreen';
+import PaymentScreen from './src/screens/PaymentScreen';
+import SettingsScreen from './src/screens/SettingsScreen';
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState('Home');
@@ -34,6 +37,12 @@ export default function App() {
         return <LoginScreen navigation={navigation} />;
       case 'Dashboard':
         return <DashboardScreen navigation={navigation} route={{ params: routeParams }} />;
+      case 'Quiz':
+        return <QuizScreen navigation={navigation} />;
+      case 'Payment':
+        return <PaymentScreen navigation={navigation} />;
+      case 'Settings':
+        return <SettingsScreen navigation={navigation} />;
       case 'Home':
       default:
         return <HomeScreen navigation={navigation} />;
@@ -48,7 +57,16 @@ export default function App() {
       <View style={styles.headerBar}>
         <Text style={styles.logoText}>ROSHANI</Text>
         <View style={styles.headerRight}>
-          <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+          <TouchableOpacity onPress={() => navigation.navigate('Quiz')} style={styles.topBtn}>
+            <Text style={styles.topBtnText}>Quiz</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => navigation.navigate('Payment')} style={styles.topBtn}>
+            <Text style={styles.topBtnText}>Pay Fee</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => navigation.navigate('Settings')} style={styles.topBtn}>
+            <Text style={styles.topBtnText}>⚙️</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => navigation.navigate('Login')} style={styles.loginBtn}>
             <Text style={styles.loginLink}>Log In</Text>
           </TouchableOpacity>
         </View>
@@ -87,10 +105,13 @@ export default function App() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#003B3B' },
-  headerBar: { height: 56, backgroundColor: '#003B3B', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.1)' },
-  logoText: { color: '#FFFFFF', fontSize: 18, fontWeight: '900', letterSpacing: 2 },
-  headerRight: { flexDirection: 'row', alignItems: 'center' },
-  loginLink: { color: '#C96B50', fontWeight: '800', fontSize: 14, backgroundColor: '#FFFFFF', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 6 },
+  headerBar: { height: 56, backgroundColor: '#003B3B', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.1)' },
+  logoText: { color: '#FFFFFF', fontSize: 16, fontWeight: '900', letterSpacing: 1.5 },
+  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  topBtn: { backgroundColor: 'rgba(255,255,255,0.15)', paddingHorizontal: 8, paddingVertical: 5, borderRadius: 6 },
+  topBtnText: { color: '#FFF', fontSize: 11, fontWeight: '700' },
+  loginBtn: { backgroundColor: '#FFFFFF', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 6 },
+  loginLink: { color: '#C96B50', fontWeight: '800', fontSize: 12 },
   contentArea: { flex: 1, backgroundColor: '#F6F0E4' },
   tabBar: { height: 60, backgroundColor: '#002B2B', flexDirection: 'row', borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.1)', justifyContent: 'space-around', alignItems: 'center' },
   tabItem: { flex: 1, alignItems: 'center', justifyContent: 'center', height: '100%' },

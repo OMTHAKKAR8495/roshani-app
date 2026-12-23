@@ -1,14 +1,28 @@
+import { Platform } from 'react-native';
 import { createClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL || 'https://YOUR_PROJECT_REF.supabase.co';
 const SUPABASE_KEY = process.env.EXPO_PUBLIC_SUPABASE_KEY || 'sb_publishable_...';
 
 export const isSupabaseConfigured = SUPABASE_URL && !SUPABASE_URL.includes('YOUR_PROJECT_REF');
-
 export const supabase = isSupabaseConfigured ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
-// Use local server API when running web/local development
-const API_BASE_URL = 'http://localhost:4000/api';
+// Correct localhost mapping for Android Emulator (10.0.2.2) vs iOS/Web (localhost)
+const API_BASE_URL = Platform.OS === 'android' ? 'http://10.0.2.2:4000/api' : 'http://localhost:4000/api';
+
+// Timeout helper to prevent UI freezing if local server is offline
+async function fetchWithTimeout(url, options = {}, timeoutMs = 2500) {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, { ...options, signal: controller.signal });
+    clearTimeout(id);
+    return response;
+  } catch (err) {
+    clearTimeout(id);
+    throw err;
+  }
+}
 
 const DEFAULT_COURSES = [
   { id: '1', slug: 'autocad', name: 'Autodesk AutoCAD', category: 'Architecture, Civil & BIM', duration: '8 Weeks', description: '2D drafting and 3D design for architectural and engineering drawings.' },
@@ -33,7 +47,7 @@ const DEFAULT_SERVICES = [
 
 export async function fetchContent() {
   try {
-    const response = await fetch(`${API_BASE_URL}/content`);
+    const response = await fetchWithTimeout(`${API_BASE_URL}/content`);
     if (response.ok) {
       const data = await response.json();
       return {
@@ -61,7 +75,7 @@ export async function fetchContent() {
 
 export async function loginUser(email, password) {
   try {
-    const response = await fetch(`${API_BASE_URL}/auth`, {
+    const response = await fetchWithTimeout(`${API_BASE_URL}/auth`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
@@ -80,7 +94,7 @@ export async function loginUser(email, password) {
 
 export async function submitEnquiry(enquiryData) {
   try {
-    const response = await fetch(`${API_BASE_URL}/enquiries`, {
+    const response = await fetchWithTimeout(`${API_BASE_URL}/enquiries`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(enquiryData),

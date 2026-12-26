@@ -11,7 +11,7 @@ import PaymentScreen from './src/screens/PaymentScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
 
 export default function App() {
-  const [currentScreen, setCurrentScreen] = useState('Home');
+  const [currentScreen, setCurrentScreen] = useState('Login');
   const [routeParams, setRouteParams] = useState(null);
 
   const navigation = {

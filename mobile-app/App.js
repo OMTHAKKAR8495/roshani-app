@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View, StatusBar, TouchableOpacity } from 'react-native';
+import { registerRootComponent } from 'expo';
 import HomeScreen from './src/screens/HomeScreen';
 import CoursesScreen from './src/screens/CoursesScreen';
 import ServicesScreen from './src/screens/ServicesScreen';
@@ -10,7 +11,7 @@ import QuizScreen from './src/screens/QuizScreen';
 import PaymentScreen from './src/screens/PaymentScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
 
-export default function App() {
+function App() {
   const [currentScreen, setCurrentScreen] = useState('Home');
   const [routeParams, setRouteParams] = useState(null);
 
@@ -119,3 +120,5 @@ const styles = StyleSheet.create({
   tabText: { color: 'rgba(255,255,255,0.6)', fontSize: 12, fontWeight: '700' },
   tabTextActive: { color: '#C96B50' },
 });
+
+registerRootComponent(App);
